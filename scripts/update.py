@@ -203,8 +203,7 @@ def home(record, highlights):
         for name, count in counted
     )
     featured = "\n".join(
-        f'<li><a href="{link(item)}"><span class="bn-window"><img src="images/{item["image"]}.webp" alt="{text(item["alt"])}" loading="lazy" width="1000" height="625"></span>'
-        f'<strong>{text(item["title"])}</strong>'
+        f'<li><a href="{link(item)}"><strong>{text(item["title"])}</strong>'
         f'<small>{text(item["repository"])} #{item["number"]}</small>'
         f'<span>{text(item["text"])}</span></a></li>'
         for item in highlights["featured"]

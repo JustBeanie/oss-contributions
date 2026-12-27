@@ -4,33 +4,25 @@
       "repository": "Hogster/BPS",
       "number": 58,
       "title": "Put floor plans behind a login",
-      "text": "Home Assistant served floor-plan images to anyone with the address. They now need a sign-in, and existing images move over by themselves.",
-      "image": "bps",
-      "alt": "A floor plan with a glowing beacon, carved into a snowy stone"
+      "text": "Home Assistant served floor-plan images to anyone with the address. They now need a sign-in, and existing images move over by themselves."
     },
     {
       "repository": "wasi-master/13ft",
       "number": 55,
       "title": "Let operators choose how articles are fetched",
-      "text": "Adds an optional outside fetcher, so self-hosters can apply their own network rules. Its pages open in a sandbox that blocks scripts.",
-      "image": "13ft",
-      "alt": "A ladder leaning over a brick wall beside a newspaper, carved into a snowy stone"
+      "text": "Adds an optional outside fetcher, so self-hosters can apply their own network rules. Its pages open in a sandbox that blocks scripts."
     },
     {
       "repository": "kschlichter/Home-Assistant-Inovelli-Effects-and-Colors",
       "number": 96,
       "title": "Handle an empty selection",
-      "text": "Fixes a template error that filled the Home Assistant log when a script call matched no light switches.",
-      "image": "inovelli",
-      "alt": "A light switch with a violet and green light bar, carved into a snowy stone"
+      "text": "Fixes a template error that filled the Home Assistant log when a script call matched no light switches."
     },
     {
       "repository": "ch0ppy35/pyTed",
       "number": 1,
       "title": "Turn an energy monitor script into a web app",
-      "text": "The first of many changes to pyTed, a Flask app for the TED home energy monitor, built together with its owner.",
-      "image": "pyted",
-      "alt": "An old electricity meter with four dials, carved into a snowy stone"
+      "text": "The first of many changes to pyTed, a Flask app for the TED home energy monitor, built together with its owner."
     }
   ],
   "marketplace": [
