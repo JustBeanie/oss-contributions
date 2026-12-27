@@ -4,25 +4,55 @@
       "repository": "Hogster/BPS",
       "number": 58,
       "title": "Put floor plans behind a login",
-      "text": "Home Assistant served floor-plan images to anyone with the address. They now need a sign-in, and existing images move over by themselves."
+      "text": "Home Assistant served floor-plan images to anyone with the address. They now need a sign-in, and existing images move over by themselves.",
+      "image": "bps",
+      "alt": "A floor plan with a glowing beacon, carved into a snowy stone"
     },
     {
       "repository": "wasi-master/13ft",
       "number": 55,
       "title": "Let operators choose how articles are fetched",
-      "text": "Adds an optional outside fetcher, so self-hosters can apply their own network rules. Its pages open in a sandbox that blocks scripts."
+      "text": "Adds an optional outside fetcher, so self-hosters can apply their own network rules. Its pages open in a sandbox that blocks scripts.",
+      "image": "13ft",
+      "alt": "A ladder leaning over a brick wall beside a newspaper, carved into a snowy stone"
     },
     {
       "repository": "kschlichter/Home-Assistant-Inovelli-Effects-and-Colors",
       "number": 96,
       "title": "Handle an empty selection",
-      "text": "Fixes a template error that filled the Home Assistant log when a script call matched no light switches."
+      "text": "Fixes a template error that filled the Home Assistant log when a script call matched no light switches.",
+      "image": "inovelli",
+      "alt": "A light switch with a violet and green light bar, carved into a snowy stone"
     },
     {
       "repository": "ch0ppy35/pyTed",
       "number": 1,
       "title": "Turn an energy monitor script into a web app",
-      "text": "The first of many changes to pyTed, a Flask app for the TED home energy monitor, built together with its owner."
+      "text": "The first of many changes to pyTed, a Flask app for the TED home energy monitor, built together with its owner.",
+      "image": "pyted",
+      "alt": "An old electricity meter with four dials, carved into a snowy stone"
+    }
+  ],
+  "marketplace": [
+    {
+      "name": "Timer Panel Card",
+      "repository": "JustBeanie/timer-panel-card",
+      "url": "https://justbeanie.github.io/timer-panel-card/",
+      "image": "timer-panel-card",
+      "text": "Shows a Home Assistant timer as one panel, with a live countdown.",
+      "number": 14348,
+      "file": "timer-panel-card.js",
+      "category": "frontend"
+    },
+    {
+      "name": "HA Wrapped",
+      "repository": "JustBeanie/ha-wrapped-integration",
+      "url": "https://justbeanie.github.io/ha-wrapped-integration/",
+      "image": "ha-wrapped",
+      "text": "A year in review for your home, built from its own history.",
+      "number": 15625,
+      "file": "ha_wrapped.zip",
+      "category": "integration"
     }
   ],
   "projects": [
@@ -34,25 +64,11 @@
       "text": "Listens for two-tone radio pages, records them and sends alerts."
     },
     {
-      "name": "Timer Panel Card",
-      "repository": "JustBeanie/timer-panel-card",
-      "url": "https://justbeanie.github.io/timer-panel-card/",
-      "image": "timer-panel-card",
-      "text": "Shows a Home Assistant timer as one panel, with a live countdown."
-    },
-    {
       "name": "Home Assistant Apps",
       "repository": "JustBeanie/ha-addons",
       "url": "https://justbeanie.github.io/ha-addons/",
       "image": "ha-addons",
       "text": "Self-hosted apps for docs, ambient light, radio pages and building automation."
-    },
-    {
-      "name": "HA Wrapped",
-      "repository": "JustBeanie/ha-wrapped-integration",
-      "url": "https://justbeanie.github.io/ha-wrapped-integration/",
-      "image": "ha-wrapped",
-      "text": "A year in review for your home, built from its own history."
     },
     {
       "name": "Volcano Hybrid",

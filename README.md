@@ -5,14 +5,25 @@
 <!-- totals -->
 | Merged pull requests | Outside projects | Pull requests opened | Average per project |
 |:---:|:---:|:---:|:---:|
-| **27** | **5** | **349** | **5.4** |
+| **27** | **5** | **350** | **5.4** |
 <!-- /totals -->
 
-[**See the site**](https://justbeanie.github.io/oss-contributions/) · [Highlights](#highlights) · [Every merged change](#every-merged-change) · [My own projects](#my-own-projects)
+[**See the site**](https://justbeanie.github.io/oss-contributions/) · [Marketplace projects](#in-the-home-assistant-marketplace-by-default) · [Highlights](#highlights) · [Every merged change](#every-merged-change)
 
 </div>
 
 I'm Josh Beanie. I mostly build for Home Assistant, and when I hit a problem in somebody else's project I try to send back a fix. This is the record of those changes.
+
+## In the Home Assistant marketplace by default
+
+These two were accepted into the store that comes with Home Assistant, so anyone can find and install them without adding a repository first.
+
+<!-- marketplace -->
+| Project | What it does | Downloads | |
+|---|---|---|---|
+| [**Timer Panel Card**](https://justbeanie.github.io/timer-panel-card/) | Shows a Home Assistant timer as one panel, with a live countdown. | **134** | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend) |
+| [**HA Wrapped**](https://justbeanie.github.io/ha-wrapped-integration/) | A year in review for your home, built from its own history. | Downloads are counted from the next release | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration) |
+<!-- /marketplace -->
 
 ## Highlights
 
@@ -66,7 +77,7 @@ I'm Josh Beanie. I mostly build for Home Assistant, and when I hit a problem in 
 | [albertogeniola/meross-homeassistant](https://github.com/albertogeniola/meross-homeassistant) | [#611](https://github.com/albertogeniola/meross-homeassistant/pull/611) | Migrate climate temperature properties to native\_\* (HA 2027.11 deprecation) | 2026-11-20 |
 <!-- /open -->
 
-## My own projects
+## More of my own projects
 
 These aren't part of the count above.
 
@@ -74,9 +85,7 @@ These aren't part of the count above.
 | Project | What it does | |
 |---|---|---|
 | [**ToneWatch**](https://justbeanie.github.io/tonewatch/) | Listens for two-tone radio pages, records them and sends alerts. | [Code](https://github.com/JustBeanie/tonewatch) |
-| [**Timer Panel Card**](https://justbeanie.github.io/timer-panel-card/) | Shows a Home Assistant timer as one panel, with a live countdown. | [Code](https://github.com/JustBeanie/timer-panel-card) |
 | [**Home Assistant Apps**](https://justbeanie.github.io/ha-addons/) | Self-hosted apps for docs, ambient light, radio pages and building automation. | [Code](https://github.com/JustBeanie/ha-addons) |
-| [**HA Wrapped**](https://justbeanie.github.io/ha-wrapped-integration/) | A year in review for your home, built from its own history. | [Code](https://github.com/JustBeanie/ha-wrapped-integration) |
 | [**Volcano Hybrid**](https://justbeanie.github.io/hass-volcano-hybrid/) | Controls a Volcano Hybrid from Home Assistant over Bluetooth. | [Code](https://github.com/JustBeanie/hass-volcano-hybrid) |
 | [**Beanie's Skills**](https://justbeanie.github.io/beanies-skills/) | General ways of working for coding agents, written from scratch. | [Code](https://github.com/JustBeanie/beanies-skills) |
 <!-- /projects -->
@@ -99,9 +108,9 @@ GITHUB_TOKEN=$(gh auth token) python scripts/update.py
 
 The highlights and project descriptions are written by hand in [`data/highlights.json`](data/highlights.json). After editing them, run `python scripts/update.py --offline`.
 
-The header is drawn by [`scripts/gen_art.py`](scripts/gen_art.py) in Alpine Wave, the style my projects share.
+The header is in Alpine Wave, the style my projects share. Each stone in the cairn stands for a project I’ve contributed to. The art was made with an image generator, and [`scripts/gen_banner.py`](scripts/gen_banner.py) cuts it into the layers that move on the site.
 
-The idea comes from [Aaqib's OSS Contributions](https://github.com/AAQIB-LOCAL/Aaqib-OSS-Contributions). The code, words and art here are my own.
+The idea comes from [Aaqib's OSS Contributions](https://github.com/AAQIB-LOCAL/Aaqib-OSS-Contributions). Nothing here is copied from it.
 
 ## License
 

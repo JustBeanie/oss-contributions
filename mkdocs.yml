@@ -14,6 +14,8 @@ theme:
 extra_css:
   - assets/aurora.css
 extra_javascript:
+  - path: assets/stats.js
+    type: module
   - path: assets/ledger.js
     type: module
 
@@ -21,7 +23,7 @@ plugins:
   - beanie:
       yarn: lagoon
       card: images/card.jpg
-      card_alt: A stone cairn holding a lit lantern under green and violet northern lights
+      card_alt: A stone cairn with glowing carvings and a lantern on top, under green and violet northern lights
 
 nav:
   - Home: index.md

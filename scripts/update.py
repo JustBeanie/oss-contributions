@@ -56,6 +56,20 @@ def fetch(token):
     return found, answer["data"]["authored"]["issueCount"]
 
 
+def ask(path, token):
+    request = urllib.request.Request(
+        f"https://api.github.com/{path}", headers={"Authorization": f"Bearer {token}", "User-Agent": "oss-contributions"}
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def downloads(releases, file):
+    """How often one release file was downloaded, over all releases. None if no release has it."""
+    found = [asset["download_count"] for release in releases for asset in release["assets"] if asset["name"] == file]
+    return sum(found) if found else None
+
+
 def counts(pull):
     """Somebody else's repository, and at least one changed line."""
     return pull["repository"]["owner"]["login"].lower() != AUTHOR.lower() and pull["additions"] + pull["deletions"] > 0
@@ -78,6 +92,7 @@ def merge(record, pulls, authored=0):
             waiting.append(entry | {"opened": pull["createdAt"][:10]})
     newest = lambda key: lambda entry: (entry[key], entry["repository"].lower(), entry["number"])
     return {
+        "downloads": record.get("downloads", {}),
         "authored": max(authored, record.get("authored", 0)),
         "merged": sorted(merged.values(), key=newest("merged"), reverse=True),
         "open": sorted(waiting, key=newest("opened"), reverse=True),
@@ -99,13 +114,22 @@ def totals(record):
 
 
 def stats(record):
-    """The four headline numbers: value, name and what it means."""
+    """The four headline numbers: value, name, what it means, what's behind it and where that is."""
     pulls, projects = totals(record)
+    years = {}
+    for entry in record["merged"]:
+        years[entry["merged"][:4]] = years.get(entry["merged"][:4], 0) + 1
+    by_year = ", ".join(f"{count} in {year}" for year, count in sorted(years.items(), reverse=True)[:3])
+    ranked = breakdown(record, most=projects)
+    names = ", ".join("HACS" if name == "hacs/default" else name.split("/")[1] for name, _ in ranked[:3])
+    top = f"{ranked[0][0].split('/')[1]} alone has {ranked[0][1]}" if ranked else ""
+    search = f"https://github.com/search?type=pullrequests&q=is%3Apr+is%3Apublic+author%3A{AUTHOR}"
+    share = f"{100 * pulls / record['authored']:.0f}% are merged changes for other people" if record["authored"] else ""
     return [
-        (f"{pulls:,}", "Merged pull requests", "In other people’s projects"),
-        (f"{projects:,}", "Outside projects", "Different repositories"),
-        (f"{record['authored']:,}", "Pull requests opened", "Everywhere public, my own projects included"),
-        (f"{pulls / projects if projects else 0:.1f}", "Average per project", "Merged pull requests"),
+        (f"{pulls:,}", "Merged pull requests", "In other people’s projects", by_year, "#changes"),
+        (f"{projects:,}", "Outside projects", "Different repositories", f"{names}{' and more' if projects > 3 else ''}", "#active"),
+        (f"{record['authored']:,}", "Pull requests opened", "Everywhere public, my own projects included", share, search),
+        (f"{pulls / projects if projects else 0:.1f}", "Average per project", "Merged pull requests", top, "#active"),
     ]
 
 
@@ -128,6 +152,16 @@ def table(entries, key, heading):
     return "\n".join(rows)
 
 
+def downloaded(record, item, form):
+    count = record["downloads"].get(item["repository"])
+    return "Downloads are counted from the next release" if count is None else form.format(f"{count:,}")
+
+
+def install(item):
+    owner, name = item["repository"].split("/")
+    return f"https://my.home-assistant.io/redirect/hacs_repository/?owner={owner}&repository={name}&category={item['category']}"
+
+
 def readme(record, highlights):
     numbers = stats(record)
     featured = "\n".join(
@@ -138,12 +172,17 @@ def readme(record, highlights):
         f"| [**{item['name']}**]({item['url']}) | {item['text']} | [Code](https://github.com/{item['repository']}) |"
         for item in highlights["projects"]
     )
+    market = "\n".join(
+        f"| [**{item['name']}**]({item['url']}) | {item['text']} | {downloaded(record, item, '**{}**')} | [Install]({install(item)}) |"
+        for item in highlights["marketplace"]
+    )
     waiting = table(record["open"], "opened", "Opened") if record["open"] else "Nothing is waiting right now."
     return {
         "totals": "| {} |\n|{}\n| {} |".format(
-            " | ".join(name for _, name, _ in numbers), ":---:|" * len(numbers), " | ".join(f"**{value}**" for value, _, _ in numbers)
+            " | ".join(name for _, name, *_ in numbers), ":---:|" * len(numbers), " | ".join(f"**{value}**" for value, *_ in numbers)
         ),
         "featured": featured,
+        "marketplace": f"| Project | What it does | Downloads | |\n|---|---|---|---|\n{market}",
         "projects": f"| Project | What it does | |\n|---|---|---|\n{own}",
         "merged": table(record["merged"], "merged", "Merged"),
         "open": waiting,
@@ -153,7 +192,9 @@ def readme(record, highlights):
 def home(record, highlights):
     text = html.escape
     numbers = "\n".join(
-        f"<div><dt>{name}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>" for value, name, note in stats(record)
+        f'<li><a href="{text(place)}"><b>{name}</b><strong data-value="{value}">{value}</strong>'
+        f'<span class="note">{note}</span><span class="more">{text(more)}</span></a></li>'
+        for value, name, note, more, place in stats(record)
     )
     counted = breakdown(record)
     bars = "\n".join(
@@ -162,10 +203,19 @@ def home(record, highlights):
         for name, count in counted
     )
     featured = "\n".join(
-        f'<li><a href="{link(item)}"><strong>{text(item["title"])}</strong>'
+        f'<li><a href="{link(item)}"><span class="bn-window"><img src="images/{item["image"]}.webp" alt="{text(item["alt"])}" loading="lazy" width="1000" height="625"></span>'
+        f'<strong>{text(item["title"])}</strong>'
         f'<small>{text(item["repository"])} #{item["number"]}</small>'
         f'<span>{text(item["text"])}</span></a></li>'
         for item in highlights["featured"]
+    )
+    market = "\n".join(
+        f'<li><a href="{item["url"]}"><span class="bn-window"><img src="images/{item["image"]}.webp" alt="" loading="lazy" width="730" height="456"></span>'
+        f'<strong>{text(item["name"])}</strong></a><p>{text(item["text"])}</p>'
+        f'<p class="downloads">{downloaded(record, item, "<b>{}</b> downloads")}</p>'
+        f'<p class="market-links"><a href="{install(item)}"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open {text(item["name"])} in the Home Assistant marketplace"></a>'
+        f'<a href="https://github.com/hacs/default/pull/{item["number"]}">See when it was accepted</a></p></li>'
+        for item in highlights["marketplace"]
     )
     own = "\n".join(
         f'<li><a href="{item["url"]}"><span class="bn-window"><img src="images/{item["image"]}.webp" alt="" loading="lazy" width="730" height="456"></span>'
@@ -188,9 +238,10 @@ def home(record, highlights):
     if record["open"]:
         waiting = f'<div class="ledger-scroll" role="region" aria-label="Open pull requests" tabindex="0"><table class="ledger">{head.format("Opened")}<tbody>\n{rows(record["open"], "opened")}\n</tbody></table></div>'
     return {
-        "totals": f'<dl class="stats">\n{numbers}\n</dl>',
+        "totals": f'<ul class="stats">\n{numbers}\n</ul>',
         "breakdown": f'<ol class="bars">\n{bars}\n</ol>',
         "featured": f'<ul class="picks">\n{featured}\n</ul>',
+        "marketplace": f'<ul class="market">\n{market}\n</ul>',
         "projects": f'<ul class="shelf">\n{own}\n</ul>',
         "merged": (
             '<form class="ledger-tools" role="search" hidden>\n'
@@ -229,6 +280,9 @@ def main(arguments):
         if not token:
             return "Set GITHUB_TOKEN, or use --offline."
         record = merge(record, *fetch(token))
+        for item in highlights["marketplace"]:
+            releases = ask(f"repos/{item['repository']}/releases?per_page=100", token)
+            record["downloads"][item["repository"]] = downloads(releases, item["file"])
     known = {(entry["repository"], entry["number"]) for entry in record["merged"]}
     for item in highlights["featured"]:
         if (item["repository"], item["number"]) not in known:

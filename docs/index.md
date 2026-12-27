@@ -11,7 +11,7 @@ hero:
   accent: Contributions
   text: The fixes and features I’ve sent to other people’s projects.
   size: [1942, 809]
-  layers: # scripts/gen_art.py draws them
+  layers: # scripts/gen_banner.py cuts them
     - images/sky.webp
     - images/range.webp
     - images/forest.webp
@@ -19,25 +19,25 @@ hero:
   actions:
     - label: See every change
       url: "#changes"
-    - label: My own projects
-      url: "#projects"
+    - label: My marketplace projects
+      url: "#marketplace"
 ---
 
 <section class="guide-block" id="stats" markdown>
 
 <!-- totals -->
-<dl class="stats">
-<div><dt>Merged pull requests</dt><dd><strong>27</strong><span>In other people’s projects</span></dd></div>
-<div><dt>Outside projects</dt><dd><strong>5</strong><span>Different repositories</span></dd></div>
-<div><dt>Pull requests opened</dt><dd><strong>349</strong><span>Everywhere public, my own projects included</span></dd></div>
-<div><dt>Average per project</dt><dd><strong>5.4</strong><span>Merged pull requests</span></dd></div>
-</dl>
+<ul class="stats">
+<li><a href="#changes"><b>Merged pull requests</b><strong data-value="27">27</strong><span class="note">In other people’s projects</span><span class="more">5 in 2026, 22 in 2020</span></a></li>
+<li><a href="#active"><b>Outside projects</b><strong data-value="5">5</strong><span class="note">Different repositories</span><span class="more">pyTed, HACS, BPS and more</span></a></li>
+<li><a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+author%3AJustBeanie"><b>Pull requests opened</b><strong data-value="350">350</strong><span class="note">Everywhere public, my own projects included</span><span class="more">8% are merged changes for other people</span></a></li>
+<li><a href="#active"><b>Average per project</b><strong data-value="5.4">5.4</strong><span class="note">Merged pull requests</span><span class="more">pyTed alone has 22</span></a></li>
+</ul>
 <!-- /totals -->
 
 <div class="split" markdown>
 <div markdown>
 
-## Most active projects
+## Most active projects { #active }
 
 <!-- breakdown -->
 <ol class="bars">
@@ -67,16 +67,31 @@ A change is listed when it’s public, merged, in a repository I don’t own, an
 
 </section>
 
+<section class="guide-block" id="marketplace" markdown>
+
+## In the Home Assistant marketplace by default
+
+These two were accepted into the store that comes with Home Assistant, so anyone can find and install them without adding a repository first.
+
+<!-- marketplace -->
+<ul class="market">
+<li><a href="https://justbeanie.github.io/timer-panel-card/"><span class="bn-window"><img src="images/timer-panel-card.webp" alt="" loading="lazy" width="730" height="456"></span><strong>Timer Panel Card</strong></a><p>Shows a Home Assistant timer as one panel, with a live countdown.</p><p class="downloads"><b>134</b> downloads</p><p class="market-links"><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Timer Panel Card in the Home Assistant marketplace"></a><a href="https://github.com/hacs/default/pull/14348">See when it was accepted</a></p></li>
+<li><a href="https://justbeanie.github.io/ha-wrapped-integration/"><span class="bn-window"><img src="images/ha-wrapped.webp" alt="" loading="lazy" width="730" height="456"></span><strong>HA Wrapped</strong></a><p>A year in review for your home, built from its own history.</p><p class="downloads">Downloads are counted from the next release</p><p class="market-links"><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open HA Wrapped in the Home Assistant marketplace"></a><a href="https://github.com/hacs/default/pull/15625">See when it was accepted</a></p></li>
+</ul>
+<!-- /marketplace -->
+
+</section>
+
 <section class="guide-block" id="highlights" markdown>
 
-## Highlights
+## Highlights in other people’s projects
 
 <!-- featured -->
 <ul class="picks">
-<li><a href="https://github.com/Hogster/BPS/pull/58"><strong>Put floor plans behind a login</strong><small>Hogster/BPS #58</small><span>Home Assistant served floor-plan images to anyone with the address. They now need a sign-in, and existing images move over by themselves.</span></a></li>
-<li><a href="https://github.com/wasi-master/13ft/pull/55"><strong>Let operators choose how articles are fetched</strong><small>wasi-master/13ft #55</small><span>Adds an optional outside fetcher, so self-hosters can apply their own network rules. Its pages open in a sandbox that blocks scripts.</span></a></li>
-<li><a href="https://github.com/kschlichter/Home-Assistant-Inovelli-Effects-and-Colors/pull/96"><strong>Handle an empty selection</strong><small>kschlichter/Home-Assistant-Inovelli-Effects-and-Colors #96</small><span>Fixes a template error that filled the Home Assistant log when a script call matched no light switches.</span></a></li>
-<li><a href="https://github.com/ch0ppy35/pyTed/pull/1"><strong>Turn an energy monitor script into a web app</strong><small>ch0ppy35/pyTed #1</small><span>The first of many changes to pyTed, a Flask app for the TED home energy monitor, built together with its owner.</span></a></li>
+<li><a href="https://github.com/Hogster/BPS/pull/58"><span class="bn-window"><img src="images/bps.webp" alt="A floor plan with a glowing beacon, carved into a snowy stone" loading="lazy" width="1000" height="625"></span><strong>Put floor plans behind a login</strong><small>Hogster/BPS #58</small><span>Home Assistant served floor-plan images to anyone with the address. They now need a sign-in, and existing images move over by themselves.</span></a></li>
+<li><a href="https://github.com/wasi-master/13ft/pull/55"><span class="bn-window"><img src="images/13ft.webp" alt="A ladder leaning over a brick wall beside a newspaper, carved into a snowy stone" loading="lazy" width="1000" height="625"></span><strong>Let operators choose how articles are fetched</strong><small>wasi-master/13ft #55</small><span>Adds an optional outside fetcher, so self-hosters can apply their own network rules. Its pages open in a sandbox that blocks scripts.</span></a></li>
+<li><a href="https://github.com/kschlichter/Home-Assistant-Inovelli-Effects-and-Colors/pull/96"><span class="bn-window"><img src="images/inovelli.webp" alt="A light switch with a violet and green light bar, carved into a snowy stone" loading="lazy" width="1000" height="625"></span><strong>Handle an empty selection</strong><small>kschlichter/Home-Assistant-Inovelli-Effects-and-Colors #96</small><span>Fixes a template error that filled the Home Assistant log when a script call matched no light switches.</span></a></li>
+<li><a href="https://github.com/ch0ppy35/pyTed/pull/1"><span class="bn-window"><img src="images/pyted.webp" alt="An old electricity meter with four dials, carved into a snowy stone" loading="lazy" width="1000" height="625"></span><strong>Turn an energy monitor script into a web app</strong><small>ch0ppy35/pyTed #1</small><span>The first of many changes to pyTed, a Flask app for the TED home energy monitor, built together with its owner.</span></a></li>
 </ul>
 <!-- /featured -->
 
@@ -138,16 +153,14 @@ A change is listed when it’s public, merged, in a repository I don’t own, an
 
 <section class="guide-block" id="projects" markdown>
 
-## My own projects
+## More of my own projects
 
 These aren’t part of the count above.
 
 <!-- projects -->
 <ul class="shelf">
 <li><a href="https://justbeanie.github.io/tonewatch/"><span class="bn-window"><img src="images/tonewatch.webp" alt="" loading="lazy" width="730" height="456"></span><strong>ToneWatch</strong><span>Listens for two-tone radio pages, records them and sends alerts.</span></a></li>
-<li><a href="https://justbeanie.github.io/timer-panel-card/"><span class="bn-window"><img src="images/timer-panel-card.webp" alt="" loading="lazy" width="730" height="456"></span><strong>Timer Panel Card</strong><span>Shows a Home Assistant timer as one panel, with a live countdown.</span></a></li>
 <li><a href="https://justbeanie.github.io/ha-addons/"><span class="bn-window"><img src="images/ha-addons.webp" alt="" loading="lazy" width="730" height="456"></span><strong>Home Assistant Apps</strong><span>Self-hosted apps for docs, ambient light, radio pages and building automation.</span></a></li>
-<li><a href="https://justbeanie.github.io/ha-wrapped-integration/"><span class="bn-window"><img src="images/ha-wrapped.webp" alt="" loading="lazy" width="730" height="456"></span><strong>HA Wrapped</strong><span>A year in review for your home, built from its own history.</span></a></li>
 <li><a href="https://justbeanie.github.io/hass-volcano-hybrid/"><span class="bn-window"><img src="images/volcano-hybrid.webp" alt="" loading="lazy" width="730" height="456"></span><strong>Volcano Hybrid</strong><span>Controls a Volcano Hybrid from Home Assistant over Bluetooth.</span></a></li>
 <li><a href="https://justbeanie.github.io/beanies-skills/"><span class="bn-window"><img src="images/beanies-skills.webp" alt="" loading="lazy" width="730" height="456"></span><strong>Beanie&#x27;s Skills</strong><span>General ways of working for coding agents, written from scratch.</span></a></li>
 </ul>

@@ -42,11 +42,16 @@ class Stats(unittest.TestCase):
 
     def test_headline_numbers(self):
         record = update.merge({}, [pull(), pull("b"), pull("c", owner="other")], 1200)
-        self.assertEqual([value for value, _, _ in update.stats(record)], ["3", "2", "1,200", "1.5"])
+        self.assertEqual([value for value, *_ in update.stats(record)], ["3", "2", "1,200", "1.5"])
         self.assertEqual(update.breakdown(record), [("someone/tool", 2), ("other/tool", 1)])
 
+    def test_downloads_count_only_the_installed_file(self):
+        releases = [{"assets": [{"name": "card.js", "download_count": n}, {"name": "SHA256SUMS", "download_count": 9}]} for n in (3, 4)]
+        self.assertEqual(update.downloads(releases, "card.js"), 7)
+        self.assertIsNone(update.downloads(releases, "other.zip"))
+
     def test_an_empty_record_still_has_pages(self):
-        update.home(update.merge({}, []), {"featured": [], "projects": []})
+        update.home(update.merge({}, []), {"featured": [], "marketplace": [], "projects": []})
 
 
 class Pages(unittest.TestCase):
@@ -56,7 +61,7 @@ class Pages(unittest.TestCase):
         self.assertNotIn("<img", text)
         self.assertNotIn("[c](d)", text)
         self.assertNotIn("@someone", text)
-        page = update.home(update.merge({}, [pull(title="<script>x</script>")]), {"featured": [], "projects": []})
+        page = update.home(update.merge({}, [pull(title="<script>x</script>")]), {"featured": [], "marketplace": [], "projects": []})
         self.assertNotIn("<script>", page["merged"])
 
     def test_place_replaces_only_its_own_part(self):
