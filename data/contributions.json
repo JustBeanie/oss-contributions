@@ -1,0 +1,209 @@
+{
+  "merged": [
+    {
+      "id": "PR_kwDOGoqRh88AAAABSph_Pg",
+      "repository": "wasi-master/13ft",
+      "number": 55,
+      "title": "Allow an operator-configured article fetcher",
+      "merged": "2026-12-25"
+    },
+    {
+      "id": "PR_kwDODOXeOM8AAAABUNcnQQ",
+      "repository": "hacs/default",
+      "number": 15625,
+      "title": "Adds new integration [JustBeanie/ha-wrapped-integration]",
+      "merged": "2026-12-18"
+    },
+    {
+      "id": "PR_kwDONtSuAM8AAAABSe_0TQ",
+      "repository": "Hogster/BPS",
+      "number": 58,
+      "title": "Serve floor-plan images behind auth instead of from www/",
+      "merged": "2026-11-28"
+    },
+    {
+      "id": "PR_kwDOEFyus88AAAABQweCnQ",
+      "repository": "kschlichter/Home-Assistant-Inovelli-Effects-and-Colors",
+      "number": 96,
+      "title": "Guard empty selector list when selector_mode is 'all'",
+      "merged": "2026-11-24"
+    },
+    {
+      "id": "PR_kwDODOXeOM8AAAABPuadcQ",
+      "repository": "hacs/default",
+      "number": 14348,
+      "title": "Adds new plugin [JustBeanie/timer-panel-card]",
+      "merged": "2026-11-17"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0NDcyODYxMTI3",
+      "repository": "ch0ppy35/pyTed",
+      "number": 96,
+      "title": "add rounding",
+      "merged": "2020-08-25"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0NDcyODU2NjMx",
+      "repository": "ch0ppy35/pyTed",
+      "number": 95,
+      "title": "fix frontend",
+      "merged": "2020-08-25"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0NDcyODQ0Njkz",
+      "repository": "ch0ppy35/pyTed",
+      "number": 94,
+      "title": "add tax to fromend bill list",
+      "merged": "2020-08-25"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0NDcyODM5ODU1",
+      "repository": "ch0ppy35/pyTed",
+      "number": 92,
+      "title": "1.5",
+      "merged": "2020-08-24"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0NDcyNjg5NjYz",
+      "repository": "ch0ppy35/pyTed",
+      "number": 91,
+      "title": "Bill charts",
+      "merged": "2020-08-24"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0NDAyMzg1ODk5",
+      "repository": "ch0ppy35/pyTed",
+      "number": 76,
+      "title": "Version 1.1",
+      "merged": "2020-04-12"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0NDAyMzg1Nzkx",
+      "repository": "ch0ppy35/pyTed",
+      "number": 75,
+      "title": "Bill graphs",
+      "merged": "2020-04-12"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0Mzg1MTgxNzYy",
+      "repository": "ch0ppy35/pyTed",
+      "number": 67,
+      "title": "Release 1-0",
+      "merged": "2020-03-07"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0Mzg0ODUwNDEy",
+      "repository": "ch0ppy35/pyTed",
+      "number": 66,
+      "title": "Release 1 0 prep",
+      "merged": "2020-03-07"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzgzMjUyMjMx",
+      "repository": "ch0ppy35/pyTed",
+      "number": 63,
+      "title": "Release 1 0 prep",
+      "merged": "2020-03-03"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzgyNjAxOTgz",
+      "repository": "ch0ppy35/pyTed",
+      "number": 62,
+      "title": "Release 1 0 prep",
+      "merged": "2020-03-02"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzcyNjM2Mjc2",
+      "repository": "ch0ppy35/pyTed",
+      "number": 42,
+      "title": "fix date",
+      "merged": "2020-02-07"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzcxNDg3Njgy",
+      "repository": "ch0ppy35/pyTed",
+      "number": 39,
+      "title": "Refactor cont",
+      "merged": "2020-02-06"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzY4NjUzNzI2",
+      "repository": "ch0ppy35/pyTed",
+      "number": 33,
+      "title": "Billing",
+      "merged": "2020-01-31"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzY3Nzk5NDYx",
+      "repository": "ch0ppy35/pyTed",
+      "number": 31,
+      "title": "Qol",
+      "merged": "2020-01-28"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzY3MTc4NTE1",
+      "repository": "ch0ppy35/pyTed",
+      "number": 29,
+      "title": "Gauge & Misc",
+      "merged": "2020-01-26"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzY2OTc1NzM5",
+      "repository": "ch0ppy35/pyTed",
+      "number": 20,
+      "title": "Patch #002",
+      "merged": "2020-01-25"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzY1NDY4NzAx",
+      "repository": "ch0ppy35/pyTed",
+      "number": 19,
+      "title": "Misc",
+      "merged": "2020-01-22"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzY1MzQ1MjI5",
+      "repository": "ch0ppy35/pyTed",
+      "number": 18,
+      "title": "Minorpatches",
+      "merged": "2020-01-21"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzY0Mjc3MTU5",
+      "repository": "ch0ppy35/pyTed",
+      "number": 9,
+      "title": "Front end work & clean up",
+      "merged": "2020-01-17"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzYzNDEwODY2",
+      "repository": "ch0ppy35/pyTed",
+      "number": 3,
+      "title": "add query & templates",
+      "merged": "2020-01-16"
+    },
+    {
+      "id": "MDExOlB1bGxSZXF1ZXN0MzYyODQyMTc5",
+      "repository": "ch0ppy35/pyTed",
+      "number": 1,
+      "title": "Converted to Flask app",
+      "merged": "2020-01-14"
+    }
+  ],
+  "open": [
+    {
+      "id": "PR_kwDOKExX-c8AAAABTZ3d-g",
+      "repository": "agittins/bermuda",
+      "number": 910,
+      "title": "fix: drop integration_blueprint placeholder attribution (jsonplaceholder URL)",
+      "opened": "2026-12-02"
+    },
+    {
+      "id": "PR_kwDOC28eVs8AAAABQwe2-w",
+      "repository": "albertogeniola/meross-homeassistant",
+      "number": 611,
+      "title": "Migrate climate temperature properties to native_* (HA 2027.11 deprecation)",
+      "opened": "2026-11-20"
+    }
+  ]
+}

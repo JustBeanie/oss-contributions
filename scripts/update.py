@@ -1,0 +1,213 @@
+"""Refreshes the contribution record, then rewrites the README and home page from it.
+
+    python scripts/update.py            # ask GitHub, then rewrite
+    python scripts/update.py --offline  # only rewrite from data/contributions.json
+    python scripts/update.py --check    # fail if the pages don't match the data
+
+Needs only Python. Asking GitHub needs a token in GITHUB_TOKEN; any token that can
+read public data will do.
+"""
+
+import html
+import json
+import os
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AUTHOR = "JustBeanie"
+QUERY = """query($search: String!, $after: String) {
+  search(query: $search, type: ISSUE, first: 100, after: $after) {
+    issueCount
+    pageInfo { hasNextPage endCursor }
+    nodes { ... on PullRequest {
+      id number title state createdAt mergedAt additions deletions
+      repository { nameWithOwner owner { login } }
+    } }
+  }
+}"""
+
+
+def fetch(token):
+    """Every public pull request by the author in somebody else's repository."""
+    found, after = [], None
+    while True:
+        variables = {"search": f"is:pr is:public author:{AUTHOR} -user:{AUTHOR}", "after": after}
+        request = urllib.request.Request(
+            "https://api.github.com/graphql",
+            json.dumps({"query": QUERY, "variables": variables}).encode(),
+            {"Authorization": f"Bearer {token}", "User-Agent": "oss-contributions"},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            answer = json.load(response)
+        if answer.get("errors"):
+            raise RuntimeError(answer["errors"])
+        page = answer["data"]["search"]
+        found += [node for node in page["nodes"] if node]
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        after = page["pageInfo"]["endCursor"]
+    if len(found) != page["issueCount"]:
+        raise RuntimeError(f"GitHub reported {page['issueCount']} pull requests but returned {len(found)}")
+    return found
+
+
+def counts(pull):
+    """Somebody else's repository, and at least one changed line."""
+    return pull["repository"]["owner"]["login"].lower() != AUTHOR.lower() and pull["additions"] + pull["deletions"] > 0
+
+
+def merge(record, pulls):
+    """Adds new merges. An entry stays even if its repository later disappears."""
+    merged = {entry["id"]: entry for entry in record.get("merged", [])}
+    waiting = []
+    for pull in filter(counts, pulls):
+        entry = {
+            "id": pull["id"],
+            "repository": pull["repository"]["nameWithOwner"],
+            "number": pull["number"],
+            "title": " ".join(pull["title"].split()),
+        }
+        if pull["state"] == "MERGED":
+            merged[pull["id"]] = entry | {"merged": pull["mergedAt"][:10]}
+        elif pull["state"] == "OPEN":
+            waiting.append(entry | {"opened": pull["createdAt"][:10]})
+    newest = lambda key: lambda entry: (entry[key], entry["repository"].lower(), entry["number"])
+    return {
+        "merged": sorted(merged.values(), key=newest("merged"), reverse=True),
+        "open": sorted(waiting, key=newest("opened"), reverse=True),
+    }
+
+
+def link(entry):
+    return f"https://github.com/{entry['repository']}/pull/{entry['number']}"
+
+
+def plain(text):
+    """A title made safe for a Markdown table and for HTML."""
+    return re.sub(r"([\\`*_\[\]|~])", r"\\\1", html.escape(text, quote=False)).replace("@", "@&#8203;")
+
+
+def many(count, word):
+    return f"{count} {word}" + ("" if count == 1 else "s")
+
+
+def totals(record):
+    merged = record["merged"]
+    return len(merged), len({entry["repository"].lower() for entry in merged})
+
+
+def table(entries, key, heading):
+    rows = [f"| Project | Pull request | Change | {heading} |", "|---|---|---|---|"]
+    for entry in entries:
+        repository = entry["repository"]
+        rows.append(
+            f"| [{repository}](https://github.com/{repository}) | [#{entry['number']}]({link(entry)}) "
+            f"| {plain(entry['title'])} | {entry[key]} |"
+        )
+    return "\n".join(rows)
+
+
+def readme(record, highlights):
+    pulls, projects = totals(record)
+    featured = "\n".join(
+        f"- **[{plain(item['title'])}]({link(item)})** in {item['repository']}. {item['text']}"
+        for item in highlights["featured"]
+    )
+    own = "\n".join(
+        f"| [**{item['name']}**]({item['url']}) | {item['text']} | [Code](https://github.com/{item['repository']}) |"
+        for item in highlights["projects"]
+    )
+    waiting = table(record["open"], "opened", "Opened") if record["open"] else "Nothing is waiting right now."
+    return {
+        "totals": f"**{many(pulls, 'merged pull request')}** in **{many(projects, 'project')}** by other people",
+        "featured": featured,
+        "projects": f"| Project | What it does | |\n|---|---|---|\n{own}",
+        "merged": table(record["merged"], "merged", "Merged"),
+        "open": waiting,
+    }
+
+
+def home(record, highlights):
+    text = html.escape
+    pulls, projects = totals(record)
+    featured = "\n".join(
+        f'<li><a href="{link(item)}"><strong>{text(item["title"])}</strong>'
+        f'<small>{text(item["repository"])} #{item["number"]}</small>'
+        f'<span>{text(item["text"])}</span></a></li>'
+        for item in highlights["featured"]
+    )
+    own = "\n".join(
+        f'<li><a href="{item["url"]}"><span class="bn-window"><img src="images/{item["image"]}.webp" alt="" loading="lazy" width="730" height="456"></span>'
+        f'<strong>{text(item["name"])}</strong><span>{text(item["text"])}</span></a></li>'
+        for item in highlights["projects"]
+    )
+
+    def rows(entries, key):
+        return "\n".join(
+            f'<tr data-project="{text(entry["repository"])}"><td><a href="https://github.com/{entry["repository"]}">{text(entry["repository"])}</a></td>'
+            f'<td><a href="{link(entry)}">#{entry["number"]}</a></td><td>{text(entry["title"])}</td>'
+            f'<td><time datetime="{entry[key]}">{entry[key]}</time></td></tr>'
+            for entry in entries
+        )
+
+    names = sorted({entry["repository"] for entry in record["merged"]}, key=str.lower)
+    options = "".join(f'<option value="{text(name)}">{text(name)}</option>' for name in names)
+    head = '<thead><tr><th scope="col">Project</th><th scope="col">Pull request</th><th scope="col">Change</th><th scope="col">{}</th></tr></thead>'
+    waiting = "<p>Nothing is waiting right now.</p>"
+    if record["open"]:
+        waiting = f'<div class="ledger-scroll" role="region" aria-label="Open pull requests" tabindex="0"><table class="ledger">{head.format("Opened")}<tbody>\n{rows(record["open"], "opened")}\n</tbody></table></div>'
+    return {
+        "totals": f'<p class="tally"><strong>{pulls}</strong> merged pull request{"" if pulls == 1 else "s"} in <strong>{projects}</strong> project{"" if projects == 1 else "s"} by other people</p>',
+        "featured": f'<ul class="picks">\n{featured}\n</ul>',
+        "projects": f'<ul class="shelf">\n{own}\n</ul>',
+        "merged": (
+            '<form class="ledger-tools" role="search" hidden>\n'
+            '<label>Search<input type="search" autocomplete="off"></label>\n'
+            f'<label>Project<select><option value="">All projects</option>{options}</select></label>\n'
+            '<output aria-live="polite"></output>\n</form>\n'
+            f'<div class="ledger-scroll" role="region" aria-label="Merged pull requests" tabindex="0"><table class="ledger" id="ledger">{head.format("Merged")}<tbody>\n{rows(record["merged"], "merged")}\n</tbody></table></div>'
+        ),
+        "open": waiting,
+    }
+
+
+def place(page, parts):
+    """Puts each part between its <!-- name --> and <!-- /name --> marks."""
+    for name, body in parts.items():
+        start, end = f"<!-- {name} -->", f"<!-- /{name} -->"
+        if page.count(start) != 1 or page.count(end) != 1:
+            raise ValueError(f"the page needs {start} and {end} once each")
+        before, rest = page.split(start)
+        page = f"{before}{start}\n{body}\n{end}{rest.split(end)[1]}"
+    return page
+
+
+def main(arguments):
+    data = ROOT / "data" / "contributions.json"
+    record = json.loads(data.read_text("utf-8")) if data.exists() else {"merged": [], "open": []}
+    highlights = json.loads((ROOT / "data" / "highlights.json").read_text("utf-8"))
+    if not {"--offline", "--check"} & set(arguments):
+        token = os.environ.get("GITHUB_TOKEN")
+        if not token:
+            return "Set GITHUB_TOKEN, or use --offline."
+        record = merge(record, fetch(token))
+    known = {(entry["repository"], entry["number"]) for entry in record["merged"]}
+    for item in highlights["featured"]:
+        if (item["repository"], item["number"]) not in known:
+            return f"Featured but not merged: {item['repository']}#{item['number']}"
+    pages = {data: json.dumps(record, indent=2, ensure_ascii=False) + "\n"}
+    for path, parts in ((ROOT / "README.md", readme), (ROOT / "docs" / "index.md", home)):
+        pages[path] = place(path.read_text("utf-8"), parts(record, highlights))
+    if "--check" in arguments:
+        stale = [path.name for path, text in pages.items() if path.read_text("utf-8") != text]
+        return f"Out of date: {', '.join(stale)}. Run scripts/update.py --offline." if stale else None
+    for path, text in pages.items():
+        path.write_text(text, "utf-8", newline="\n")
+    print("{} merged pull requests in {} projects, {} open".format(*totals(record), len(record["open"])))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
