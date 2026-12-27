@@ -3,7 +3,9 @@
 # [![Beanie's Open Source Contributions](assets/header.webp)](https://justbeanie.github.io/oss-contributions/)
 
 <!-- totals -->
-**27 merged pull requests** in **5 projects** by other people
+| Merged pull requests | Outside projects | Pull requests opened | Average per project |
+|:---:|:---:|:---:|:---:|
+| **27** | **5** | **349** | **5.4** |
 <!-- /totals -->
 
 [**See the site**](https://justbeanie.github.io/oss-contributions/) · [Highlights](#highlights) · [Every merged change](#every-merged-change) · [My own projects](#my-own-projects)

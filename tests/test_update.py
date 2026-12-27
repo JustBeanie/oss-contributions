@@ -23,7 +23,7 @@ class Merge(unittest.TestCase):
 
     def test_skips_own_repositories_and_empty_changes(self):
         record = update.merge({}, [pull(owner="justbeanie"), pull("b", lines=0)])
-        self.assertEqual(record, {"merged": [], "open": []})
+        self.assertEqual((record["merged"], record["open"]), ([], []))
 
     def test_keeps_a_merge_that_github_no_longer_returns(self):
         first = update.merge({}, [pull(), pull("b", "OPEN")])
@@ -34,6 +34,19 @@ class Merge(unittest.TestCase):
     def test_follows_a_renamed_repository_without_a_second_entry(self):
         record = update.merge(update.merge({}, [pull()]), [pull(owner="moved")])
         self.assertEqual([e["repository"] for e in record["merged"]], ["moved/tool"])
+
+
+class Stats(unittest.TestCase):
+    def test_the_total_never_drops(self):
+        self.assertEqual(update.merge(update.merge({}, [], 9), [], 4)["authored"], 9)
+
+    def test_headline_numbers(self):
+        record = update.merge({}, [pull(), pull("b"), pull("c", owner="other")], 1200)
+        self.assertEqual([value for value, _, _ in update.stats(record)], ["3", "2", "1,200", "1.5"])
+        self.assertEqual(update.breakdown(record), [("someone/tool", 2), ("other/tool", 1)])
+
+    def test_an_empty_record_still_has_pages(self):
+        update.home(update.merge({}, []), {"featured": [], "projects": []})
 
 
 class Pages(unittest.TestCase):

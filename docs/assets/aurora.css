@@ -71,9 +71,25 @@
 .md-button:not(.md-button--primary, :hover, :focus) { border-color: #6a8695; }
 
 
-/* The count */
-.md-typeset .tally { margin: 0 0 clamp(2rem, 5vw, 3.4rem); color: var(--chalk-soft); font-size: 1.05rem; line-height: 1.4; }
-.tally strong { color: var(--yarn); font: 700 clamp(1.9rem, 4vw, 2.8rem)/1 "Bricolage Grotesque", system-ui, sans-serif; }
+/* The numbers */
+.md-typeset dl.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 clamp(2.4rem, 5vw, 3.8rem); border-block: 1px solid var(--seam); }
+.md-typeset .stats > div { padding: 1.3rem 1.2rem 1.4rem; border-left: 1px solid var(--seam); }
+.md-typeset .stats > div:first-child { padding-left: 0; border: 0; }
+.md-typeset .stats dt { color: var(--chalk); font-size: .8rem; font-weight: 700; }
+.md-typeset .stats dd { margin: .5rem 0 0; }
+.stats strong { display: block; color: var(--yarn); font: 700 clamp(2.1rem, 4.4vw, 3.1rem)/1 "Bricolage Grotesque", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.stats span { display: block; margin-top: .5rem; color: var(--chalk-soft); font-size: .7rem; line-height: 1.4; }
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 7%; }
+.md-typeset ol.bars { list-style: none; margin: 0; padding: 0; }
+.md-typeset ol.bars li { display: grid; grid-template-columns: minmax(0, 1fr) 2rem; align-items: center; gap: .35rem .8rem; margin: 0 0 1rem; font-size: .78rem; }
+.bars a { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.bars .bar { height: .5rem; border-radius: 9px; background: var(--felt); }
+.bars i { display: block; height: 100%; border-radius: 9px; background: var(--yarn); }
+.bars b { color: var(--chalk); text-align: right; font-variant-numeric: tabular-nums; }
+.md-typeset .rules { font-size: .78rem; }
+.md-typeset .rules > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--seam); }
+.md-typeset .rules dt { color: var(--chalk); font-weight: 700; }
+.md-typeset .rules dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Highlights */
 .md-typeset ul.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 7%; list-style: none; margin: 1.6rem 0 0; padding: 0; }
@@ -89,7 +105,11 @@
 .ledger-tools label { display: grid; gap: .25rem; color: var(--chalk-soft); font-size: .7rem; font-weight: 700; }
 .ledger-tools :is(input, select) { box-sizing: border-box; width: 15rem; max-width: 100%; height: 2.2rem; padding: 0 .7rem; border: 1px solid #6a8695; border-radius: .4rem; background: var(--felt); color: var(--chalk); font: 400 .8rem var(--md-text-font-family); }
 .ledger-tools :is(input, select):focus-visible, .ledger-scroll:focus-visible { outline: 2px solid var(--yarn-light); outline-offset: 2px; }
-.ledger-tools output { padding-bottom: .5rem; color: var(--chalk-soft); font-size: .75rem; }
+.ledger-tools .short select { width: 5rem; }
+.ledger-pages:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.1rem; }
+.ledger-pages output { flex: 1 1 12rem; color: var(--chalk-soft); font-size: .75rem; }
+.md-typeset .ledger-pages .md-button { margin: 0; padding: .35rem .8rem; background: transparent; cursor: pointer; }
+.md-typeset .ledger-pages .md-button:disabled { opacity: .45; pointer-events: none; }
 .ledger-scroll { overflow-x: auto; }
 .md-typeset table.ledger { width: 100%; border-collapse: collapse; font-size: .75rem; line-height: 1.45; }
 .ledger :is(th, td) { padding: .6rem .9rem .6rem 0; border-bottom: 1px solid var(--seam); text-align: left; vertical-align: top; }
@@ -98,12 +118,16 @@
 .ledger td:is(:nth-child(2), :last-child), .ledger th { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 960px) {
+  .md-typeset dl.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-typeset .stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .md-typeset .stats > div:nth-child(n + 3) { border-top: 1px solid var(--seam); }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
   .md-typeset ul.shelf:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .md-typeset ul.picks, .md-typeset ul.shelf:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   .ledger-tools label { width: 100%; }
-  .ledger-tools :is(input, select) { width: 100%; }
+  .ledger-tools :is(input, select), .ledger-tools .short select { width: 100%; }
   /* Each change becomes a short block, so nothing scrolls sideways. */
   .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ledger tr:not([hidden]) { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .8rem 0; border-bottom: 1px solid var(--seam); }

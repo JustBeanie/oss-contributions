@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUTHOR = "JustBeanie"
-QUERY = """query($search: String!, $after: String) {
+QUERY = """query($search: String!, $all: String!, $after: String) {
+  authored: search(query: $all, type: ISSUE, first: 1) { issueCount }
   search(query: $search, type: ISSUE, first: 100, after: $after) {
     issueCount
     pageInfo { hasNextPage endCursor }
@@ -31,10 +32,11 @@ QUERY = """query($search: String!, $after: String) {
 
 
 def fetch(token):
-    """Every public pull request by the author in somebody else's repository."""
+    """Every public pull request by the author in somebody else's repository, and how many there are anywhere."""
     found, after = [], None
     while True:
-        variables = {"search": f"is:pr is:public author:{AUTHOR} -user:{AUTHOR}", "after": after}
+        every = f"is:pr is:public author:{AUTHOR}"
+        variables = {"search": f"{every} -user:{AUTHOR}", "all": every, "after": after}
         request = urllib.request.Request(
             "https://api.github.com/graphql",
             json.dumps({"query": QUERY, "variables": variables}).encode(),
@@ -51,7 +53,7 @@ def fetch(token):
         after = page["pageInfo"]["endCursor"]
     if len(found) != page["issueCount"]:
         raise RuntimeError(f"GitHub reported {page['issueCount']} pull requests but returned {len(found)}")
-    return found
+    return found, answer["data"]["authored"]["issueCount"]
 
 
 def counts(pull):
@@ -59,8 +61,8 @@ def counts(pull):
     return pull["repository"]["owner"]["login"].lower() != AUTHOR.lower() and pull["additions"] + pull["deletions"] > 0
 
 
-def merge(record, pulls):
-    """Adds new merges. An entry stays even if its repository later disappears."""
+def merge(record, pulls, authored=0):
+    """Adds new merges. An entry stays even if its repository later disappears, and the total never drops."""
     merged = {entry["id"]: entry for entry in record.get("merged", [])}
     waiting = []
     for pull in filter(counts, pulls):
@@ -76,6 +78,7 @@ def merge(record, pulls):
             waiting.append(entry | {"opened": pull["createdAt"][:10]})
     newest = lambda key: lambda entry: (entry[key], entry["repository"].lower(), entry["number"])
     return {
+        "authored": max(authored, record.get("authored", 0)),
         "merged": sorted(merged.values(), key=newest("merged"), reverse=True),
         "open": sorted(waiting, key=newest("opened"), reverse=True),
     }
@@ -90,13 +93,28 @@ def plain(text):
     return re.sub(r"([\\`*_\[\]|~])", r"\\\1", html.escape(text, quote=False)).replace("@", "@&#8203;")
 
 
-def many(count, word):
-    return f"{count} {word}" + ("" if count == 1 else "s")
-
-
 def totals(record):
     merged = record["merged"]
     return len(merged), len({entry["repository"].lower() for entry in merged})
+
+
+def stats(record):
+    """The four headline numbers: value, name and what it means."""
+    pulls, projects = totals(record)
+    return [
+        (f"{pulls:,}", "Merged pull requests", "In other people’s projects"),
+        (f"{projects:,}", "Outside projects", "Different repositories"),
+        (f"{record['authored']:,}", "Pull requests opened", "Everywhere public, my own projects included"),
+        (f"{pulls / projects if projects else 0:.1f}", "Average per project", "Merged pull requests"),
+    ]
+
+
+def breakdown(record, most=7):
+    """The projects with the most merged changes."""
+    found = {}
+    for entry in record["merged"]:
+        found[entry["repository"]] = found.get(entry["repository"], 0) + 1
+    return sorted(found.items(), key=lambda item: (-item[1], item[0].lower()))[:most]
 
 
 def table(entries, key, heading):
@@ -111,7 +129,7 @@ def table(entries, key, heading):
 
 
 def readme(record, highlights):
-    pulls, projects = totals(record)
+    numbers = stats(record)
     featured = "\n".join(
         f"- **[{plain(item['title'])}]({link(item)})** in {item['repository']}. {item['text']}"
         for item in highlights["featured"]
@@ -122,7 +140,9 @@ def readme(record, highlights):
     )
     waiting = table(record["open"], "opened", "Opened") if record["open"] else "Nothing is waiting right now."
     return {
-        "totals": f"**{many(pulls, 'merged pull request')}** in **{many(projects, 'project')}** by other people",
+        "totals": "| {} |\n|{}\n| {} |".format(
+            " | ".join(name for _, name, _ in numbers), ":---:|" * len(numbers), " | ".join(f"**{value}**" for value, _, _ in numbers)
+        ),
         "featured": featured,
         "projects": f"| Project | What it does | |\n|---|---|---|\n{own}",
         "merged": table(record["merged"], "merged", "Merged"),
@@ -132,7 +152,15 @@ def readme(record, highlights):
 
 def home(record, highlights):
     text = html.escape
-    pulls, projects = totals(record)
+    numbers = "\n".join(
+        f"<div><dt>{name}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>" for value, name, note in stats(record)
+    )
+    counted = breakdown(record)
+    bars = "\n".join(
+        f'<li><a href="https://github.com/{text(name)}">{text(name)}</a>'
+        f'<span class="bar" aria-hidden="true"><i style="width: {100 * count / counted[0][1]:.1f}%"></i></span><b>{count}</b></li>'
+        for name, count in counted
+    )
     featured = "\n".join(
         f'<li><a href="{link(item)}"><strong>{text(item["title"])}</strong>'
         f'<small>{text(item["repository"])} #{item["number"]}</small>'
@@ -147,7 +175,7 @@ def home(record, highlights):
 
     def rows(entries, key):
         return "\n".join(
-            f'<tr data-project="{text(entry["repository"])}"><td><a href="https://github.com/{entry["repository"]}">{text(entry["repository"])}</a></td>'
+            f'<tr data-project="{text(entry["repository"])}" data-number="{entry["number"]}"><td><a href="https://github.com/{entry["repository"]}">{text(entry["repository"])}</a></td>'
             f'<td><a href="{link(entry)}">#{entry["number"]}</a></td><td>{text(entry["title"])}</td>'
             f'<td><time datetime="{entry[key]}">{entry[key]}</time></td></tr>'
             for entry in entries
@@ -160,15 +188,22 @@ def home(record, highlights):
     if record["open"]:
         waiting = f'<div class="ledger-scroll" role="region" aria-label="Open pull requests" tabindex="0"><table class="ledger">{head.format("Opened")}<tbody>\n{rows(record["open"], "opened")}\n</tbody></table></div>'
     return {
-        "totals": f'<p class="tally"><strong>{pulls}</strong> merged pull request{"" if pulls == 1 else "s"} in <strong>{projects}</strong> project{"" if projects == 1 else "s"} by other people</p>',
+        "totals": f'<dl class="stats">\n{numbers}\n</dl>',
+        "breakdown": f'<ol class="bars">\n{bars}\n</ol>',
         "featured": f'<ul class="picks">\n{featured}\n</ul>',
         "projects": f'<ul class="shelf">\n{own}\n</ul>',
         "merged": (
             '<form class="ledger-tools" role="search" hidden>\n'
             '<label>Search<input type="search" autocomplete="off"></label>\n'
-            f'<label>Project<select><option value="">All projects</option>{options}</select></label>\n'
-            '<output aria-live="polite"></output>\n</form>\n'
-            f'<div class="ledger-scroll" role="region" aria-label="Merged pull requests" tabindex="0"><table class="ledger" id="ledger">{head.format("Merged")}<tbody>\n{rows(record["merged"], "merged")}\n</tbody></table></div>'
+            f'<label>Project<select name="project"><option value="">All projects</option>{options}</select></label>\n'
+            '<label>Sort by<select name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option>'
+            '<option value="project">Project, A to Z</option><option value="most">Most changes first</option>'
+            '<option value="high">Pull request number, high to low</option><option value="low">Pull request number, low to high</option></select></label>\n'
+            '<label class="short">Rows<select name="rows"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>\n'
+            '</form>\n'
+            f'<div class="ledger-scroll" role="region" aria-label="Merged pull requests" tabindex="0"><table class="ledger" id="ledger">{head.format("Merged")}<tbody>\n{rows(record["merged"], "merged")}\n</tbody></table></div>\n'
+            '<div class="ledger-pages" hidden><output aria-live="polite"></output>'
+            '<button class="md-button" type="button">Previous</button><button class="md-button" type="button">Next</button></div>'
         ),
         "open": waiting,
     }
@@ -193,7 +228,7 @@ def main(arguments):
         token = os.environ.get("GITHUB_TOKEN")
         if not token:
             return "Set GITHUB_TOKEN, or use --offline."
-        record = merge(record, fetch(token))
+        record = merge(record, *fetch(token))
     known = {(entry["repository"], entry["number"]) for entry in record["merged"]}
     for item in highlights["featured"]:
         if (item["repository"], item["number"]) not in known:

@@ -23,11 +23,51 @@ hero:
       url: "#projects"
 ---
 
-<section class="guide-block" id="highlights" markdown>
+<section class="guide-block" id="stats" markdown>
 
 <!-- totals -->
-<p class="tally"><strong>27</strong> merged pull requests in <strong>5</strong> projects by other people</p>
+<dl class="stats">
+<div><dt>Merged pull requests</dt><dd><strong>27</strong><span>In other people’s projects</span></dd></div>
+<div><dt>Outside projects</dt><dd><strong>5</strong><span>Different repositories</span></dd></div>
+<div><dt>Pull requests opened</dt><dd><strong>349</strong><span>Everywhere public, my own projects included</span></dd></div>
+<div><dt>Average per project</dt><dd><strong>5.4</strong><span>Merged pull requests</span></dd></div>
+</dl>
 <!-- /totals -->
+
+<div class="split" markdown>
+<div markdown>
+
+## Most active projects
+
+<!-- breakdown -->
+<ol class="bars">
+<li><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a><span class="bar" aria-hidden="true"><i style="width: 100.0%"></i></span><b>22</b></li>
+<li><a href="https://github.com/hacs/default">hacs/default</a><span class="bar" aria-hidden="true"><i style="width: 9.1%"></i></span><b>2</b></li>
+<li><a href="https://github.com/Hogster/BPS">Hogster/BPS</a><span class="bar" aria-hidden="true"><i style="width: 4.5%"></i></span><b>1</b></li>
+<li><a href="https://github.com/kschlichter/Home-Assistant-Inovelli-Effects-and-Colors">kschlichter/Home-Assistant-Inovelli-Effects-and-Colors</a><span class="bar" aria-hidden="true"><i style="width: 4.5%"></i></span><b>1</b></li>
+<li><a href="https://github.com/wasi-master/13ft">wasi-master/13ft</a><span class="bar" aria-hidden="true"><i style="width: 4.5%"></i></span><b>1</b></li>
+</ol>
+<!-- /breakdown -->
+
+</div>
+<div markdown>
+
+## What counts
+
+A change is listed when it’s public, merged, in a repository I don’t own, and changes at least one line. It stays listed even if that repository later disappears.
+
+<dl class="rules">
+<div><dt>Source</dt><dd><a href="https://github.com/JustBeanie/oss-contributions/blob/master/data/contributions.json">data/contributions.json</a></dd></div>
+<div><dt>Updated</dt><dd>Every Monday, from GitHub</dd></div>
+<div><dt>Left out</dt><dd>Closed pull requests, my own repositories and empty merges. Open ones are listed separately.</dd></div>
+</dl>
+
+</div>
+</div>
+
+</section>
+
+<section class="guide-block" id="highlights" markdown>
 
 ## Highlights
 
@@ -49,46 +89,48 @@ hero:
 <!-- merged -->
 <form class="ledger-tools" role="search" hidden>
 <label>Search<input type="search" autocomplete="off"></label>
-<label>Project<select><option value="">All projects</option><option value="ch0ppy35/pyTed">ch0ppy35/pyTed</option><option value="hacs/default">hacs/default</option><option value="Hogster/BPS">Hogster/BPS</option><option value="kschlichter/Home-Assistant-Inovelli-Effects-and-Colors">kschlichter/Home-Assistant-Inovelli-Effects-and-Colors</option><option value="wasi-master/13ft">wasi-master/13ft</option></select></label>
-<output aria-live="polite"></output>
+<label>Project<select name="project"><option value="">All projects</option><option value="ch0ppy35/pyTed">ch0ppy35/pyTed</option><option value="hacs/default">hacs/default</option><option value="Hogster/BPS">Hogster/BPS</option><option value="kschlichter/Home-Assistant-Inovelli-Effects-and-Colors">kschlichter/Home-Assistant-Inovelli-Effects-and-Colors</option><option value="wasi-master/13ft">wasi-master/13ft</option></select></label>
+<label>Sort by<select name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="project">Project, A to Z</option><option value="most">Most changes first</option><option value="high">Pull request number, high to low</option><option value="low">Pull request number, low to high</option></select></label>
+<label class="short">Rows<select name="rows"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
 </form>
 <div class="ledger-scroll" role="region" aria-label="Merged pull requests" tabindex="0"><table class="ledger" id="ledger"><thead><tr><th scope="col">Project</th><th scope="col">Pull request</th><th scope="col">Change</th><th scope="col">Merged</th></tr></thead><tbody>
-<tr data-project="wasi-master/13ft"><td><a href="https://github.com/wasi-master/13ft">wasi-master/13ft</a></td><td><a href="https://github.com/wasi-master/13ft/pull/55">#55</a></td><td>Allow an operator-configured article fetcher</td><td><time datetime="2026-12-25">2026-12-25</time></td></tr>
-<tr data-project="hacs/default"><td><a href="https://github.com/hacs/default">hacs/default</a></td><td><a href="https://github.com/hacs/default/pull/15625">#15625</a></td><td>Adds new integration [JustBeanie/ha-wrapped-integration]</td><td><time datetime="2026-12-18">2026-12-18</time></td></tr>
-<tr data-project="Hogster/BPS"><td><a href="https://github.com/Hogster/BPS">Hogster/BPS</a></td><td><a href="https://github.com/Hogster/BPS/pull/58">#58</a></td><td>Serve floor-plan images behind auth instead of from www/</td><td><time datetime="2026-11-28">2026-11-28</time></td></tr>
-<tr data-project="kschlichter/Home-Assistant-Inovelli-Effects-and-Colors"><td><a href="https://github.com/kschlichter/Home-Assistant-Inovelli-Effects-and-Colors">kschlichter/Home-Assistant-Inovelli-Effects-and-Colors</a></td><td><a href="https://github.com/kschlichter/Home-Assistant-Inovelli-Effects-and-Colors/pull/96">#96</a></td><td>Guard empty selector list when selector_mode is &#x27;all&#x27;</td><td><time datetime="2026-11-24">2026-11-24</time></td></tr>
-<tr data-project="hacs/default"><td><a href="https://github.com/hacs/default">hacs/default</a></td><td><a href="https://github.com/hacs/default/pull/14348">#14348</a></td><td>Adds new plugin [JustBeanie/timer-panel-card]</td><td><time datetime="2026-11-17">2026-11-17</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/96">#96</a></td><td>add rounding</td><td><time datetime="2020-08-25">2020-08-25</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/95">#95</a></td><td>fix frontend</td><td><time datetime="2020-08-25">2020-08-25</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/94">#94</a></td><td>add tax to fromend bill list</td><td><time datetime="2020-08-25">2020-08-25</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/92">#92</a></td><td>1.5</td><td><time datetime="2020-08-24">2020-08-24</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/91">#91</a></td><td>Bill charts</td><td><time datetime="2020-08-24">2020-08-24</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/76">#76</a></td><td>Version 1.1</td><td><time datetime="2020-04-12">2020-04-12</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/75">#75</a></td><td>Bill graphs</td><td><time datetime="2020-04-12">2020-04-12</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/67">#67</a></td><td>Release 1-0</td><td><time datetime="2020-03-07">2020-03-07</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/66">#66</a></td><td>Release 1 0 prep</td><td><time datetime="2020-03-07">2020-03-07</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/63">#63</a></td><td>Release 1 0 prep</td><td><time datetime="2020-03-03">2020-03-03</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/62">#62</a></td><td>Release 1 0 prep</td><td><time datetime="2020-03-02">2020-03-02</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/42">#42</a></td><td>fix date</td><td><time datetime="2020-02-07">2020-02-07</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/39">#39</a></td><td>Refactor cont</td><td><time datetime="2020-02-06">2020-02-06</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/33">#33</a></td><td>Billing</td><td><time datetime="2020-01-31">2020-01-31</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/31">#31</a></td><td>Qol</td><td><time datetime="2020-01-28">2020-01-28</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/29">#29</a></td><td>Gauge &amp; Misc</td><td><time datetime="2020-01-26">2020-01-26</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/20">#20</a></td><td>Patch #002</td><td><time datetime="2020-01-25">2020-01-25</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/19">#19</a></td><td>Misc</td><td><time datetime="2020-01-22">2020-01-22</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/18">#18</a></td><td>Minorpatches</td><td><time datetime="2020-01-21">2020-01-21</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/9">#9</a></td><td>Front end work &amp; clean up</td><td><time datetime="2020-01-17">2020-01-17</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/3">#3</a></td><td>add query &amp; templates</td><td><time datetime="2020-01-16">2020-01-16</time></td></tr>
-<tr data-project="ch0ppy35/pyTed"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/1">#1</a></td><td>Converted to Flask app</td><td><time datetime="2020-01-14">2020-01-14</time></td></tr>
+<tr data-project="wasi-master/13ft" data-number="55"><td><a href="https://github.com/wasi-master/13ft">wasi-master/13ft</a></td><td><a href="https://github.com/wasi-master/13ft/pull/55">#55</a></td><td>Allow an operator-configured article fetcher</td><td><time datetime="2026-12-25">2026-12-25</time></td></tr>
+<tr data-project="hacs/default" data-number="15625"><td><a href="https://github.com/hacs/default">hacs/default</a></td><td><a href="https://github.com/hacs/default/pull/15625">#15625</a></td><td>Adds new integration [JustBeanie/ha-wrapped-integration]</td><td><time datetime="2026-12-18">2026-12-18</time></td></tr>
+<tr data-project="Hogster/BPS" data-number="58"><td><a href="https://github.com/Hogster/BPS">Hogster/BPS</a></td><td><a href="https://github.com/Hogster/BPS/pull/58">#58</a></td><td>Serve floor-plan images behind auth instead of from www/</td><td><time datetime="2026-11-28">2026-11-28</time></td></tr>
+<tr data-project="kschlichter/Home-Assistant-Inovelli-Effects-and-Colors" data-number="96"><td><a href="https://github.com/kschlichter/Home-Assistant-Inovelli-Effects-and-Colors">kschlichter/Home-Assistant-Inovelli-Effects-and-Colors</a></td><td><a href="https://github.com/kschlichter/Home-Assistant-Inovelli-Effects-and-Colors/pull/96">#96</a></td><td>Guard empty selector list when selector_mode is &#x27;all&#x27;</td><td><time datetime="2026-11-24">2026-11-24</time></td></tr>
+<tr data-project="hacs/default" data-number="14348"><td><a href="https://github.com/hacs/default">hacs/default</a></td><td><a href="https://github.com/hacs/default/pull/14348">#14348</a></td><td>Adds new plugin [JustBeanie/timer-panel-card]</td><td><time datetime="2026-11-17">2026-11-17</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="96"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/96">#96</a></td><td>add rounding</td><td><time datetime="2020-08-25">2020-08-25</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="95"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/95">#95</a></td><td>fix frontend</td><td><time datetime="2020-08-25">2020-08-25</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="94"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/94">#94</a></td><td>add tax to fromend bill list</td><td><time datetime="2020-08-25">2020-08-25</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="92"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/92">#92</a></td><td>1.5</td><td><time datetime="2020-08-24">2020-08-24</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="91"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/91">#91</a></td><td>Bill charts</td><td><time datetime="2020-08-24">2020-08-24</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="76"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/76">#76</a></td><td>Version 1.1</td><td><time datetime="2020-04-12">2020-04-12</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="75"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/75">#75</a></td><td>Bill graphs</td><td><time datetime="2020-04-12">2020-04-12</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="67"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/67">#67</a></td><td>Release 1-0</td><td><time datetime="2020-03-07">2020-03-07</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="66"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/66">#66</a></td><td>Release 1 0 prep</td><td><time datetime="2020-03-07">2020-03-07</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="63"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/63">#63</a></td><td>Release 1 0 prep</td><td><time datetime="2020-03-03">2020-03-03</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="62"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/62">#62</a></td><td>Release 1 0 prep</td><td><time datetime="2020-03-02">2020-03-02</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="42"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/42">#42</a></td><td>fix date</td><td><time datetime="2020-02-07">2020-02-07</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="39"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/39">#39</a></td><td>Refactor cont</td><td><time datetime="2020-02-06">2020-02-06</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="33"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/33">#33</a></td><td>Billing</td><td><time datetime="2020-01-31">2020-01-31</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="31"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/31">#31</a></td><td>Qol</td><td><time datetime="2020-01-28">2020-01-28</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="29"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/29">#29</a></td><td>Gauge &amp; Misc</td><td><time datetime="2020-01-26">2020-01-26</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="20"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/20">#20</a></td><td>Patch #002</td><td><time datetime="2020-01-25">2020-01-25</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="19"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/19">#19</a></td><td>Misc</td><td><time datetime="2020-01-22">2020-01-22</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="18"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/18">#18</a></td><td>Minorpatches</td><td><time datetime="2020-01-21">2020-01-21</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="9"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/9">#9</a></td><td>Front end work &amp; clean up</td><td><time datetime="2020-01-17">2020-01-17</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="3"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/3">#3</a></td><td>add query &amp; templates</td><td><time datetime="2020-01-16">2020-01-16</time></td></tr>
+<tr data-project="ch0ppy35/pyTed" data-number="1"><td><a href="https://github.com/ch0ppy35/pyTed">ch0ppy35/pyTed</a></td><td><a href="https://github.com/ch0ppy35/pyTed/pull/1">#1</a></td><td>Converted to Flask app</td><td><time datetime="2020-01-14">2020-01-14</time></td></tr>
 </tbody></table></div>
+<div class="ledger-pages" hidden><output aria-live="polite"></output><button class="md-button" type="button">Previous</button><button class="md-button" type="button">Next</button></div>
 <!-- /merged -->
 
 ### Waiting for review
 
 <!-- open -->
 <div class="ledger-scroll" role="region" aria-label="Open pull requests" tabindex="0"><table class="ledger"><thead><tr><th scope="col">Project</th><th scope="col">Pull request</th><th scope="col">Change</th><th scope="col">Opened</th></tr></thead><tbody>
-<tr data-project="agittins/bermuda"><td><a href="https://github.com/agittins/bermuda">agittins/bermuda</a></td><td><a href="https://github.com/agittins/bermuda/pull/910">#910</a></td><td>fix: drop integration_blueprint placeholder attribution (jsonplaceholder URL)</td><td><time datetime="2026-12-02">2026-12-02</time></td></tr>
-<tr data-project="albertogeniola/meross-homeassistant"><td><a href="https://github.com/albertogeniola/meross-homeassistant">albertogeniola/meross-homeassistant</a></td><td><a href="https://github.com/albertogeniola/meross-homeassistant/pull/611">#611</a></td><td>Migrate climate temperature properties to native_* (HA 2027.11 deprecation)</td><td><time datetime="2026-11-20">2026-11-20</time></td></tr>
+<tr data-project="agittins/bermuda" data-number="910"><td><a href="https://github.com/agittins/bermuda">agittins/bermuda</a></td><td><a href="https://github.com/agittins/bermuda/pull/910">#910</a></td><td>fix: drop integration_blueprint placeholder attribution (jsonplaceholder URL)</td><td><time datetime="2026-12-02">2026-12-02</time></td></tr>
+<tr data-project="albertogeniola/meross-homeassistant" data-number="611"><td><a href="https://github.com/albertogeniola/meross-homeassistant">albertogeniola/meross-homeassistant</a></td><td><a href="https://github.com/albertogeniola/meross-homeassistant/pull/611">#611</a></td><td>Migrate climate temperature properties to native_* (HA 2027.11 deprecation)</td><td><time datetime="2026-11-20">2026-11-20</time></td></tr>
 </tbody></table></div>
 <!-- /open -->
 
@@ -115,12 +157,10 @@ These aren’t part of the count above.
 
 <section class="guide-block closing" markdown>
 
-## What counts
-
-A change is listed when it’s public, merged, in a repository I don’t own, and changes at least one line. It stays listed even if that repository later disappears.
+## Good to know
 
 I had direct write access to `ch0ppy35/pyTed`, where all of the 2020 changes are. The two `hacs/default` changes add my own projects to the Home Assistant community store.
 
-The list is updated every week from GitHub. [See the data and the code](https://github.com/JustBeanie/oss-contributions).
+[See the data and the code](https://github.com/JustBeanie/oss-contributions).
 
 </section>
