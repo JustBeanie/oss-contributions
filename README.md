@@ -5,7 +5,7 @@
 <!-- totals -->
 | Merged pull requests | Outside projects | Pull requests opened | Average per project |
 |:---:|:---:|:---:|:---:|
-| **27** | **5** | **350** | **5.4** |
+| **27** | **5** | **351** | **5.4** |
 <!-- /totals -->
 
 [**See the site**](https://justbeanie.github.io/oss-contributions/) · [Marketplace projects](#in-the-home-assistant-marketplace-by-default) · [Highlights](#highlights) · [Every merged change](#every-merged-change)
@@ -22,7 +22,7 @@ These two were accepted into the store that comes with Home Assistant, so anyone
 | Project | What it does | Downloads | |
 |---|---|---|---|
 | [**Timer Panel Card**](https://justbeanie.github.io/timer-panel-card/) | Shows a Home Assistant timer as one panel, with a live countdown. | **134** | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend) |
-| [**HA Wrapped**](https://justbeanie.github.io/ha-wrapped-integration/) | A year in review for your home, built from its own history. | Downloads are counted from the next release | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration) |
+| [**HA Wrapped**](https://justbeanie.github.io/ha-wrapped-integration/) | A year in review for your home, built from its own history. | **0** | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration) |
 <!-- /marketplace -->
 
 ## Highlights

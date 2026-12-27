@@ -29,7 +29,7 @@ hero:
 <ul class="stats">
 <li><a href="#changes"><b>Merged pull requests</b><strong data-value="27">27</strong><span class="note">In other people’s projects</span><span class="more">5 in 2026, 22 in 2020</span></a></li>
 <li><a href="#active"><b>Outside projects</b><strong data-value="5">5</strong><span class="note">Different repositories</span><span class="more">pyTed, HACS, BPS and more</span></a></li>
-<li><a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+author%3AJustBeanie"><b>Pull requests opened</b><strong data-value="350">350</strong><span class="note">Everywhere public, my own projects included</span><span class="more">8% are merged changes for other people</span></a></li>
+<li><a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+author%3AJustBeanie"><b>Pull requests opened</b><strong data-value="351">351</strong><span class="note">Everywhere public, my own projects included</span><span class="more">8% are merged changes for other people</span></a></li>
 <li><a href="#active"><b>Average per project</b><strong data-value="5.4">5.4</strong><span class="note">Merged pull requests</span><span class="more">pyTed alone has 22</span></a></li>
 </ul>
 <!-- /totals -->
@@ -76,7 +76,7 @@ These two were accepted into the store that comes with Home Assistant, so anyone
 <!-- marketplace -->
 <ul class="market">
 <li><a href="https://justbeanie.github.io/timer-panel-card/"><span class="bn-window"><img src="images/timer-panel-card.webp" alt="" loading="lazy" width="730" height="456"></span><strong>Timer Panel Card</strong></a><p>Shows a Home Assistant timer as one panel, with a live countdown.</p><p class="downloads"><b>134</b> downloads</p><p class="market-links"><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Timer Panel Card in the Home Assistant marketplace"></a><a href="https://github.com/hacs/default/pull/14348">See when it was accepted</a></p></li>
-<li><a href="https://justbeanie.github.io/ha-wrapped-integration/"><span class="bn-window"><img src="images/ha-wrapped.webp" alt="" loading="lazy" width="730" height="456"></span><strong>HA Wrapped</strong></a><p>A year in review for your home, built from its own history.</p><p class="downloads">Downloads are counted from the next release</p><p class="market-links"><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open HA Wrapped in the Home Assistant marketplace"></a><a href="https://github.com/hacs/default/pull/15625">See when it was accepted</a></p></li>
+<li><a href="https://justbeanie.github.io/ha-wrapped-integration/"><span class="bn-window"><img src="images/ha-wrapped.webp" alt="" loading="lazy" width="730" height="456"></span><strong>HA Wrapped</strong></a><p>A year in review for your home, built from its own history.</p><p class="downloads"><b>0</b> downloads</p><p class="market-links"><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open HA Wrapped in the Home Assistant marketplace"></a><a href="https://github.com/hacs/default/pull/15625">See when it was accepted</a></p></li>
 </ul>
 <!-- /marketplace -->
 
