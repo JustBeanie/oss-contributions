@@ -5,7 +5,7 @@
 <!-- totals -->
 | Merged pull requests | Outside projects | Pull requests opened | Average per project |
 |:---:|:---:|:---:|:---:|
-| **27** | **5** | **351** | **5.4** |
+| **27** | **5** | **358** | **5.4** |
 <!-- /totals -->
 
 [**See the site**](https://justbeanie.github.io/oss-contributions/) · [Marketplace projects](#in-the-home-assistant-marketplace-by-default) · [Highlights](#highlights) · [Every merged change](#every-merged-change)
@@ -21,8 +21,8 @@ These two were accepted into the store that comes with Home Assistant, so anyone
 <!-- marketplace -->
 | Project | What it does | Downloads | |
 |---|---|---|---|
-| [**Timer Panel Card**](https://justbeanie.github.io/timer-panel-card/) | Shows a Home Assistant timer as one panel, with a live countdown. | **134** | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend) |
-| [**HA Wrapped**](https://justbeanie.github.io/ha-wrapped-integration/) | A year in review for your home, built from its own history. | **0** | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration) |
+| [**Timer Panel Card**](https://justbeanie.github.io/timer-panel-card/) | Shows a Home Assistant timer as one panel, with a live countdown. | **135** | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend) |
+| [**HA Wrapped**](https://justbeanie.github.io/ha-wrapped-integration/) | A year in review for your home, built from its own history. | **17** | [Install](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=ha-wrapped-integration&category=integration) |
 <!-- /marketplace -->
 
 ## Highlights
@@ -73,6 +73,7 @@ These two were accepted into the store that comes with Home Assistant, so anyone
 <!-- open -->
 | Project | Pull request | Change | Opened |
 |---|---|---|---|
+| [ran-j/PS2Recomp](https://github.com/ran-j/PS2Recomp) | [#496](https://github.com/ran-j/PS2Recomp/pull/496) | IOP sysclib: \_wmemcopy and \_wmemset take their size in bytes | 2026-12-28 |
 | [agittins/bermuda](https://github.com/agittins/bermuda) | [#910](https://github.com/agittins/bermuda/pull/910) | fix: drop integration\_blueprint placeholder attribution (jsonplaceholder URL) | 2026-12-02 |
 | [albertogeniola/meross-homeassistant](https://github.com/albertogeniola/meross-homeassistant) | [#611](https://github.com/albertogeniola/meross-homeassistant/pull/611) | Migrate climate temperature properties to native\_\* (HA 2027.11 deprecation) | 2026-11-20 |
 <!-- /open -->

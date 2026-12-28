@@ -1,9 +1,9 @@
 {
   "downloads": {
-    "JustBeanie/timer-panel-card": 134,
-    "JustBeanie/ha-wrapped-integration": 0
+    "JustBeanie/timer-panel-card": 135,
+    "JustBeanie/ha-wrapped-integration": 17
   },
-  "authored": 351,
+  "authored": 358,
   "merged": [
     {
       "id": "PR_kwDOGoqRh88AAAABSph_Pg",
@@ -196,6 +196,13 @@
     }
   ],
   "open": [
+    {
+      "id": "PR_kwDOOYSCEs8AAAABawPx8g",
+      "repository": "ran-j/PS2Recomp",
+      "number": 496,
+      "title": "IOP sysclib: _wmemcopy and _wmemset take their size in bytes",
+      "opened": "2026-12-28"
+    },
     {
       "id": "PR_kwDOKExX-c8AAAABTZ3d-g",
       "repository": "agittins/bermuda",
